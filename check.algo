@@ -1,0 +1,33 @@
+ ALGORITHM sets
+ VAR
+    set : ARRAY_OF INTEGER[10];
+    settt:ARRAY_OF INTEGER[10];
+
+ BEGIN
+       set:=[3,1,7,9];
+       settt:=[2,4,1,9,3];
+       sum:=0;
+       for i FROM 0 TO len(set) DO
+            test:=true;
+            for j FROM 0 to len(settt) DO
+                IF (set[i]=settt[j]) THEN
+                    test:=false;
+                END_IF
+            IF (test) THEN
+                sum:=sum+set[i]
+            END_IF
+        END_FOR
+        for j FROM 0 TO len(settt) DO
+            test:=true;
+            for i from 0 to len(settt) DO
+                IF (settt[j]=set[i]) THEN
+                    test:=false;
+                END_IF
+            if (test) THEN
+                sum:=sum+settt[j]
+            end-if
+        END_FOR
+        output(sum);
+            
+            
+ END
